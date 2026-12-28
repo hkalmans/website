@@ -1,309 +1,588 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hudson Kalmans</title>
-    
-    <link rel="icon" type="image/png" href="icon.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300&display=swap" rel="stylesheet">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Crimson Pro', serif;
-            font-weight: 300;
-            font-size: 1.188rem;
-            line-height: 1.25;
-            background-color: #F6FAF8;
-            color: #3a3a3a;
-            padding: 2.5rem 1.25rem;
-        }
-
-        .wrapper {
-            max-width: 100%;
-            margin: 0 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-        }
-
-        .container {
-            max-width: 30rem;
-            width: 100%;
-            text-align: left;
-        }
-
-        /* New container for the side-by-side layout */
-        .media-container {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            margin-bottom: 1.75rem;
-        }
-
-        .profile-image {
-            width: 45%;
-            object-fit: cover;
-            border-radius: 0.5rem;
-        }
-
-        .ascii-art {
-            font-family: monospace;
-            font-size: 3px; /* Scaled down to fit next to the image */
-            line-height: 1;
-            overflow-x: auto;
-            color: #3a3a3a;
-            width: 55%;
-        }
-
-        .nav {
-            position: sticky;
-            top: 2.5rem;
-            margin-left: 2.5rem;
-            min-width: 9rem;
-        }
-
-        .nav ul {
-            list-style: none;
-            padding-left: 0;
-            line-height: 1;
-            text-align: right;
-        }
-
-        .nav li {
-            margin-bottom: 0.25rem;
-        }
-
-        .nav a {
-            font-size: 18px;
-        }
-
-        h1 {
-            font-size: 20px;
-            font-weight: 300;
-            margin-bottom: 30px;
-        }
-
-        p {
-            margin-bottom: 20px;
-        }
-
-        .section {
-            margin-top: 40px;
-        }
-
-        .section-title {
-            font-weight: 300;
-            margin-bottom: 15px;
-        }
-
-        ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        li {
-            margin-bottom: 10px;
-        }
-
-        a {
-            color: #757575;
-            text-decoration: none;
-            border-bottom: 0.75px dashed #757575;
-        }
-
-        a:hover {
-            color: #343434;
-            border-bottom: 0.75px solid #343434;
-            background-color: rgba(52, 52, 52, 0.10);
-        }
-
-        @media (max-width: 900px) {
-            .wrapper {
-                flex-direction: column;
-            }
-
-            .nav {
-                position: static;
-                margin-left: 0;
-                margin-bottom: 2rem;
-                width: 100%;
-            }
-
-            .nav ul {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 1rem;
-                text-align: left;
-            }
-
-            .nav li:before {
-                content: "";
-                margin-right: 0;
-            }
-        }
-
-        @media (max-width: 768px) {
-            body {
-                font-size: 18px;
-                padding: 30px 15px;
-            }
-
-            h1 {
-                font-size: 18px;
-            }
-
-            .nav a {
-                font-size: 16px;
-            }
-
-            /* Stack the image and ascii art on mobile screens */
-            .media-container {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
-            }
-
-            .profile-image {
-                width: 100%;
-                max-height: 300px;
-            }
-            
-            .ascii-art {
-                width: 100%;
-                font-size: 5px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            body {
-                font-size: 16px;
-                padding: 20px 10px;
-            }
-
-            h1 {
-                font-size: 16px;
-            }
-
-            .nav a {
-                font-size: 14px;
-            }
-
-            .profile-image {
-                max-height: 250px;
-            }
-            
-            .ascii-art {
-                font-size: 4px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hudson Kalmans</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--bg:#17171a;--ink:#ededea;--dim:#9a9aa0;--faint:#5c5c63;--line:#2c2c31;--accent:#e08a3c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--dim);font:16px/1.6 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.wrap{display:grid;grid-template-columns:160px minmax(0,580px);gap:0 40px;padding:110px 24px 160px;margin-left:max(0px,calc((100vw - 1290px)/2));width:min(100%,880px)}
+.name{grid-column:2;color:var(--ink);font-weight:500;margin:0 0 22px;font-size:16px}
+nav{grid-column:1;grid-row:2;align-self:start;text-align:right;display:flex;flex-direction:column;gap:4px}
+nav a{color:var(--dim)}
+nav a[aria-current]{color:var(--ink);font-weight:500}
+main{grid-column:2;grid-row:2}
+main p{margin:0 0 14px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.place{color:var(--dim);border-bottom:1.5px dotted var(--faint);line-height:1.2;transition:color .2s,border-color .2s}
+.place:hover{color:var(--ink)}
+.place[aria-pressed=true]{color:var(--ink);border-bottom:1.5px solid var(--accent)}
+.toy{display:inline-grid;place-items:center;width:22px;height:22px;vertical-align:-5px;margin-left:2px;border-radius:5px;transition:transform .15s,background .15s}
+.toy:hover{background:var(--line);transform:translateY(-2px) rotate(-6deg)}
+.toy:active{transform:scale(.86)}
+.toy canvas,.icons canvas{image-rendering:pixelated;width:18px;height:18px}
+.fill{border:1px dashed var(--accent);color:var(--accent);border-radius:4px;padding:0 5px;font-size:.92em;white-space:nowrap}
+footer{grid-column:2;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:34px;font-size:15px;align-items:center}
+footer .mail{display:flex;gap:8px;align-items:center}
+.copy{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:2px 8px;transition:border-color .15s,color .15s}
+.copy:hover{color:var(--ink);border-color:var(--faint)}
+.note{grid-column:2;margin-top:26px;font-size:13px;color:var(--faint)}
+.proj{list-style:none;margin:0;padding:0}
+.proj li{border-top:1px solid var(--line);padding:16px 0}
+.proj li:last-child{border-bottom:1px solid var(--line)}
+.proj h2{margin:0 0 4px;font-size:16px;font-weight:500;color:var(--ink);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.proj h2 span{font-weight:400;font-size:13px;color:var(--faint)}
+.proj p{margin:0}
+.proj a.go{display:inline-block;margin-top:6px;font-size:14px}
+.proj a.go::after{content:" →";display:inline-block;transition:transform .2s}
+.proj a.go:hover::after{transform:translateX(4px)}
+[hidden]{display:none!important}
+.post{color:var(--dim)}
+.post .back{font-size:14px;color:var(--dim)}
+.post .title{color:var(--ink);font-size:clamp(28px,4vw,38px);font-weight:600;line-height:1.08;margin:18px 0 4px;letter-spacing:-.01em}
+.post .meta{font-size:13px;color:var(--faint);margin-bottom:22px}
+.post .lede{color:var(--ink);font-size:18px}
+.post h3{color:var(--ink);font-size:17px;font-weight:600;margin:38px 0 8px}
+.post b{color:var(--ink);font-weight:500}
+.r{display:inline-block;font-size:12px;font-weight:500;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 4px;line-height:1.4;vertical-align:1px}
+.ladder .row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.ladder .row>div:last-child{padding-right:4.6em}
+.bar{height:14px;border-radius:2px;background:var(--faint);position:relative}
+.bar.hot{background:var(--accent)}
+.bar span{position:absolute;left:calc(100% + 6px);top:-3px;white-space:nowrap;font-size:13px;color:var(--ink)}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin:4px 4.6em 0 calc(12em + 10px);border-top:1px solid var(--line);padding-top:4px}
+.nums{border-top:1px solid var(--line);margin-top:12px}
+.nums>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:2px 16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.nums .k{color:var(--ink)}
+.nums .v{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:500}
+.nums .n{grid-column:1/-1;font-size:13px;color:var(--faint)}
+.ex{border-left:2px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px}
+.ex h4{margin:0 0 6px;color:var(--ink);font-size:16px;font-weight:500;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.ex h4 b{color:var(--accent);font-weight:600}
+.ex ol,.rules{padding-left:20px;margin:0}.ex li,.rules li{margin:5px 0}
+.small{font-size:13px;color:var(--faint);margin-top:8px!important}
+.srcs{padding-left:20px;font-size:14px}.srcs li{margin:4px 0}
+@media(max-width:520px){.ladder .row{grid-template-columns:minmax(0,1fr)}.axis{margin-left:0}.nums>div{grid-template-columns:minmax(0,1fr)}.nums .v{text-align:left}}
+figure{position:fixed;right:28px;bottom:28px;margin:0;width:384px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#art{width:384px;height:384px;image-rendering:pixelated;display:block}
+.when{font-size:13px;color:var(--dim);display:flex;gap:6px;align-items:center;height:18px}
+.when svg{width:14px;height:14px}
+.icons{display:flex;gap:6px}
+.icons button{width:40px;height:38px;display:grid;place-items:center;border-radius:8px;position:relative;transition:transform .15s,background .15s}
+.icons button:hover{background:var(--line);transform:translateY(-2px)}
+.icons button::after{content:"";position:absolute;bottom:0;left:13px;right:13px;height:2px;border-radius:2px;background:transparent}
+.icons button[aria-checked=true]::after{background:var(--ink)}
+.icons canvas{width:24px;height:24px}
+.rocket{position:fixed;z-index:9;pointer-events:none;width:18px;height:30px;image-rendering:pixelated}
+.goo{position:fixed;z-index:9;pointer-events:none;image-rendering:pixelated}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;padding:6px 12px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:1300px){figure{position:static;width:100%;margin:0 0 26px;grid-column:2;grid-row:2}main{grid-row:3}nav{grid-row:2/4}#art{width:min(100%,336px);height:auto;aspect-ratio:1}}
+@media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr);padding:48px 18px 80px}.name,main,footer,.note,figure{grid-column:1}nav{grid-column:1;grid-row:auto;flex-direction:row;gap:18px;margin-bottom:20px;text-align:left}figure,main{grid-row:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-    <div class="wrapper">
-        <div class="container">
-            <div class="media-container">
-                <img src="dark.jpeg" alt="Dark." class="profile-image">
-                <pre class="ascii-art">
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▒▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▒▓▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░▒▒▒▒▒▒▒▒░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓
-▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▒▒▓▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓
-▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▒▓▒▒▒▒░▒▒▒▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▒▓▒▒▒▒░░▒▒▒▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▒▓▒▒▒▒░░░░▒▒▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▒▒▒▒▒░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▒▒▒▒░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▒▓▒▒░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▒▓▒▒░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▒▒▒▒░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▒▒▒░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▒▒▒░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▒▒▒░░░░▒░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▒▒▒░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░▒▒▓▓▓▓▓▓▓▓▓▓▓█▓▒▒▒▒▒▒▒▒▒▓▓▓▓▒▒▒░░░░▒░▒░░░░░░░░░▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓█▓▓▒▒▒▒▒▒▓▓▓▓▒▒▒░░░░▒▓░▒░░░░░░░░░░▒▒▒▒▒▒▒▒▒
-▓▓▒▒▓▒▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓██████████████▓▓▓▓▒▒▒▓▓▓▓▓▒▓▒▒░░░▒▓▒░▒░░░░░░░░░░▒▒▒▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓███████▓▓▓▓▓▓▓▓██▓███▓▓▓▓▓▓▓▓▓▒▒▒░░▒▓▒░░▒░░░░░░░░░░▒▒▒▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████▓▓▓▓▓▓▒▒▒▒▒▒▓▓▓▓▓▓██▓▓▓▓██▓▒▒▒░░▒▓▒░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░▓██▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓██▓▒▓▓▓▓▒▒▒░▒▓▒░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░▒▒▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓██▓▒▒▒▒▒▒▒░▒▓▒░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒
-▓▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▓▒█▓▓▒▒▓▓▓▓▓▓▓▒▒▒▒▒▓▓▒▒▒▒▒▒█▒▓▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░▒▒▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▓▒▒▒▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▒▒██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░▒▒▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓███▒▒▒▒▒▓▓▓▓▓▒░▒▓▓▓█▓▓▓▓▒▒███▓▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░▒▒▒▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓███▒▒▒▒▒▒▒▒▒▒▒░▒▒▒▓▓▓▒▒▒▒▒████▓▓▓▓▓▓▓▓▓▓▓▓▓▒▓▓▓▓▓▒▓▓▒░░░▒▒▒▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▒▒▒▒▒▒▒▓███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░░▒▒▒▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████▓▒▒▒▒▒▒▒▒▒▓▓▓▓▓▒▒▒▒▒▒▒▓███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▒░░░▒▒▒▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████▒▒▒▒▒▒▒▒▒▓▓▓▓▒▒▒▒▓▓▓▓████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░▒▒▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▒░░░▒▒▒▒▒▒▒▒
-█▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓▒▓▓▓▓▓▓▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒
-███████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▓▓▓▓▒▓▓▓▓▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▓▓▓▓▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓█▒▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓█████████████▓▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▓███▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓█▓██▓▒▒▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░▓▓███▓▓▒▓▓▓▓▓▓▓▓▓▓▓██████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒░░░░░▒▓▓▓▓▓█▓▓▓▓▓▓▓▓▓▓▓▓▓███▓▓▓███▓▓▓▒▒░░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░▒▓▓▓▓▓▓▓▓▓▓▓██▓▓▓▓▓▓▓▓▓▓▓▓████▓█████▓▓▓▓▒▒▓▓▓▓▓▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▓█▓▓▓█▓▓▓▓▓▓▓█▓▓▒▓▓▓▓▓▓▓█▓████▓█▓█▓██▓▒▒▓▓▓▓█▓▒▒▒░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░▓▒▒▒░▒▓▓█▓▓█▓▓▒▓▓█▓▓▓██▓▓▓▓▓██████████▓▓▓▓▓█▓▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▓▓▓▓▓▓▓▓█▓▓▓▓▓▓▓▓▓▓▓▓██▓████▓▓██▓▓████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▓▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓▓▓▓▓▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓███████▓▓████▓▓▓▓▓▓▓▓▓█▓▓▓▓█▓▓▓▓▓▒▒▓▓▓▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░▒▒▒▒▓▓▓▓█▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓███▓▓▓▓▓▓▓▓▓▓█▓▓▓█▓▓▓▓▓▓▓▓▓▓▓██▓▒▒▒▓▓▓▓▓▓▓▓▓▒▒▒▒
-▓▓▓▓▓▓▓▓▓▓▓▒░▒▓▓▒▒▓▓▒▓▓▓▓▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓█▓▓▓▓▓▓▓▓▓▓▓█▓▓█▓▓▓▓▓▓▓██▓▓▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓█████
-▓▓▓▓▓▓▓▓▓▓▒▒░░▒▓▓▓▒▓▓▓▓▓▓█▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▓▓▓▓▓▓▓▓▓▓██▓▓███▓▓▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-▒▒▒▒▓▓▓▓▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▓▓▓▓▓▓▓▓▓▓▓█▓██▓▓▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-▓▓▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓█████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓█▓▓▓▓▓▓▓▓▓▓▓██▓█▓▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒
-███▓▓▓█▓▓▓▓▓███▓▓▓▓▓▓▓▓▓██████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▓▓▓▓▓▓▓▓█████▓█▓▓▓▓▓▓▒▒▒▓▓▒▒▒▒▓▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓
-██▓▓▓▓██▓▓████▓▓██▓▓▓▓███████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▓▓▓▓█▓▓▓██████▓▓▓▓▓▓▓▓▓▓▓▓▓████▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓
-▒▒▒▒▒▒▒▒▓▓▓▓▓█▓▓▓▓████▓██████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▓▓▓▓██▓██████▓▓▓▓▓▓▓▓▓▓███▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓██▓▓▓▓█████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▓▓
-▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓██▓▓█████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░▒░░░░░░▓▓▓▓▓███▓▓▓▓▓▓▓▓▒▒▒▓▓▓▓▓▒▓▓▓▓▓▓▓▒▒
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓███████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░▒▓██▓▓▓▓▓▒▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▓██▓
-▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓████████████▓█▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░▒▓▒░░░▓██▓▓▓▓▓▓▓▒▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▓
-▓▒▒▒▒▓▓▓▓▓██▓▓███████████████▓███▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░▒█████░░▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▓
-▒▒▒▓▓▒▒▒▓▓███████████████████▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░▒░░░░░░░░░░░░░░░▒▓█████▓░░█▓▓▓█▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-▒▒▒▒▒▒▒▒▒▓▓▓██████████████████████▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░▓▒▒▒▒▒▒░▓▒▓░░░░▒▓██████▒░▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▓▓
-▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓██████████████████▓▓▓▓▓▓█▓▓▓▓▓▓▓░▒▒▒▒▒▒▒▒▒▓░▓░░░░▒▓██████▓░▒██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒
-▓▓▓▓▓▓▓▓▓▓███████████████████████▒░░░░▒▒▒▒▒▓▓▓▓▓░░▒░░░░░░░░░░░░░░░▓██████▓░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒
-█████████████████████▓▓████▓▓▓▓▓░░░░░░░░░▒░░░░░░░░░░░▒▒░░░░░░░░░░░▒██████▒░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-██████████████▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░▒▒▒░░░░░░░░░░░░░░░░░░░░░░░▓███▓▓░░▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-███████████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░░▓▓▒░░▒▓▓▓▓▓▓▓▓▓███▓▓▓▓▓▓▓██████
-███████▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░▒▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░▓█▓▓▓▓▓▓▓▓▓▓▓█▓▓▓▓▓▓▓▓▓▓▓▓▓
-███▓▓▓▒▒▒▒▒▒▒▒░░░░░░░░░▒▒▒░░░░░░░░░░░░░░░░░░░░░▒▒░░░░░░░░░░░░░░░░░▒▓▓▓▓▓▒▒▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-▓▓▓▒▒▒▒▒▒▒░░░░▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░░▒▒▒░░░░░░░░░░░░░░▒▒░▒██▓▓▓▓▓▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▒▒░░░░░░░░░░░░░░░░░░▓▓██▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▒▒░░░░░░░░░░░░░░░░░▒▒▒▓▓▓▓▓▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▒▓░░░░░░░░░░░░░░░░▒▒▒▓▒▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▓▓▓▓▓▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▓▓▓▓▓▓▓▓▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▓▓▓▓▓▓▓▓▒▒▓▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓
-░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░▓▓▓▓▒▓▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓
-                </pre>
-            </div>
+<div class="wrap">
+  <p class="name">Hudson Kalmans</p>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#writing">Writing</a></nav>
 
-            <p>I graduated from <a href="https://math.uw.edu/" target="_blank">UW</a> where I studied math.</p>
-            
-            <p>I've used to work at <a href="https://www.ipd.uw.edu/" target="_blank">the Institue for Protein Design</a>, made some cool stuff with <a href="https://en.wikipedia.org/wiki/Bayesian_optimization" target="_blank">bayesian optimization</a>.</p>
-            <p>I am moving to the Bay Area in September.</p>
-            
-            <p>Reach out to me at kalmanshudson@gmail.com</p>
-            
-        </div>
-        
-        <nav class="nav">
-            <ul>
-                <li>Hudson Kalmans</li>
-            </ul>
-        </nav>
-    </div>
+  <figure aria-label="Places I've lived">
+    <canvas id="art" width="128" height="128" role="img" aria-label=""></canvas>
+    <div class="when" aria-live="polite"><span id="sky"></span><time id="clock"></time><span id="where"></span></div>
+    <div class="icons" role="radiogroup" aria-label="Places I've lived" id="icons"></div>
+  </figure>
+
+  <main>
+    <h1>Hudson Kalmans</h1>
+    <section id="v-about">
+      <p>Hi, I'm Hudson. Nice to meet you online.</p>
+      <p>I grew up in <button class="place" data-p="austin">Austin</button>, Texas, and moved to <button class="place" data-p="seattle">Seattle</button> for college, where I studied Math and worked at the <a href="https://www.ipd.uw.edu" target="_blank" rel="noopener">Institute for Protein Design</a>.</p>
+      <p>I used to live down in <button class="place" data-p="irvine">SoCal</button> working at Turion Space<button class="toy" id="launch" aria-label="Launch a rocket"><canvas width="12" height="12" data-icon="rocket"></canvas></button>, but now I live in <button class="place" data-p="bay">the Bay</button>.</p>
+      <p>References available upon request.</p>
+    </section>
+
+    <section id="v-projects" hidden>
+      <ul class="proj" id="projlist"></ul>
+    </section>
+
+    <section id="v-writing" hidden>
+      <ul class="proj">
+        <li><h2><a href="#lakehouse-napkin-math">Lakehouse napkin math</a><span>Dec 2026</span></h2><p>Reference numbers for estimating object storage, Parquet, Iceberg, warehouses and Kafka on the back of an envelope.</p><a class="go" href="#lakehouse-napkin-math">Read</a></li>
+      </ul>
+    </section>
+
+    <article id="v-lakehouse-napkin-math" class="post" hidden>
+      <a class="back" href="#writing">← Writing</a>
+      <h2 class="title">Lakehouse napkin math</h2>
+      <p class="meta">December 22, 2026</p>
+      <p class="lede">Round trips and bytes on the network set the speed and the bill. CPU rarely does.</p>
+      <p>Reference numbers for estimating object storage, Parquet, Iceberg, warehouses and Kafka on the back of an envelope. Prices are US East list prices, read December 22, 2026. <span class="r">rough</span> marks a figure I derived or that no primary source states. Round everything to one significant figure before you use it.</p>
+
+      <h3>Latency ladder</h3>
+      <div class="ladder" id="ladder"></div>
+      <div class="axis"><span>1 ms</span><span>10 ms</span><span>100 ms</span><span>1 s</span><span>10 s</span><span>100 s</span></div>
+
+      <h3 id="latency">Latency and throughput</h3>
+      <p>Object storage has high latency and near-unlimited aggregate bandwidth. Plan for parallel range reads and few, large objects.</p>
+      <div class="nums" id="t-lat"></div>
+
+      <h3 id="cost">Cost</h3>
+      <p>Know which bytes each bill counts: stored compressed bytes, scanned logical bytes, or bytes crossing a network boundary.</p>
+      <div class="nums" id="t-cost"></div>
+
+      <h3 id="formats">Formats and defaults</h3>
+      <p>File and row-group sizes decide request counts. Compression decides how many bytes cross the wire.</p>
+      <div class="nums" id="t-fmt"></div>
+
+      <h3 id="examples">Worked estimates</h3>
+      <p>Each uses six assumptions or fewer. Units are the checksum.</p>
+      <div class="ex">
+        <h4>Scan a 10 TB Parquet table <b>~$1 vs ~$57</b></h4>
+        <ol>
+          <li>10 TB compressed, 5x compression, query reads 20% of columns: 2 TB off S3, 10 TB logical.</li>
+          <li>Own engine, 16 nodes at 12.5 Gb/s (about 1.5 GB/s each): 24 GB/s, so 2 TB takes about 85 s. 256 cores at 0.5 to 2 GB/s each could chew 128+ GB/s, so the network is the limit.</li>
+          <li>Compute: 16 × $0.81/h × 3 min ≈ $0.65. Requests: 2 TB / 8 MB ranges = 250k GETs ≈ $0.10.</li>
+          <li>BigQuery on-demand bills the 10 TB logical: 9.1 TiB × $6.25 ≈ $57.</li>
+        </ol>
+        <p class="small">The own-engine number ignores idle cluster time, which is where real bills go.</p>
+      </div>
+      <div class="ex">
+        <h4>When small files sink Iceberg <b>4.3M files, 11 min of waiting</b></h4>
+        <ol>
+          <li>Streaming job, 100 writers, commit every 60 s: 144k files a day. At 1 TB a day, files average 7 MB.</li>
+          <li>After 30 days: 4.3M files. A full scan opens each one: 4.3M × 150 ms / 1,000 concurrent GETs ≈ 650 s of first-byte waiting.</li>
+          <li>Under one prefix at 5,500 GET/s, the same scan takes about 13 min no matter how many readers you add.</li>
+          <li>Compacted to 512 MB: 59k files, about 9 s of first-byte waiting. Planning also reads 70x fewer manifest entries.</li>
+        </ol>
+      </div>
+      <div class="ex">
+        <h4>Kafka's cross-AZ bill <b>~$17k a month</b></h4>
+        <ol>
+          <li>100 MB/s in, RF 3 across 3 AZs, one consumer group: 259 TB a month.</li>
+          <li>Bytes crossing an AZ per byte produced: 2/3 (producer to leader) + 2 (replicas) + 2/3 (consumer) ≈ 3.3.</li>
+          <li>Each crossing costs $0.01 out plus $0.01 in: 259k GB × 3.3 × $0.02 ≈ $17k.</li>
+          <li>The brokers moving that traffic cost far less (<span class="r">rough</span> a few $k). Fetch-from-follower removes the consumer leg; object-store-backed Kafka removes the replica leg.</li>
+        </ol>
+      </div>
+      <div class="ex">
+        <h4>Store 1 PB of raw data <b>$4.6k to $21k a month</b></h4>
+        <ol>
+          <li>1 PB logical, 5x Parquet compression: 200 TB on disk.</li>
+          <li>S3 Standard or Snowflake, both billing compressed bytes: 200 TB × $23 ≈ $4.6k.</li>
+          <li>BigQuery physical billing: 186k GiB × $0.040 ≈ $7.5k. Logical billing: 931k GiB × $0.023 ≈ $21k.</li>
+          <li>Physical billing wins above 1.74x compression, before time-travel bytes.</li>
+        </ol>
+        <p class="small">Compare with the Kafka estimate: moving data across zones for a month can cost more than storing a petabyte.</p>
+      </div>
+
+      <h3 id="rules">Rules of thumb</h3>
+      <ul class="rules">
+        <li><b>Crossing an AZ once costs about what a GB costs to store in S3 for a month.</b> $0.02 once vs $0.023 per month.</li>
+        <li><b>Count requests and bytes separately.</b> Latency hides in request count; cost hides in bytes billed.</li>
+        <li><b>Target 128 MB to 1 GB files.</b> Below about 32 MB, request overhead starts to dominate scan time.</li>
+        <li><b>Freshness equals the commit interval.</b> Kafka delivers in 5 ms; the lake table sees data when the writer commits, usually once a minute.</li>
+        <li><b>Warehouse billing has a floor.</b> A Snowflake resume costs at least 60 s; many tiny queries on a cold warehouse pay that floor each time.</li>
+        <li><b>Logical vs physical.</b> BigQuery on-demand charges uncompressed bytes of the columns you touch. Column pruning saves money; compression does not.</li>
+        <li>Technique, from Eskildsen: six assumptions at most, carry units, think in orders of magnitude.</li>
+      </ul>
+
+      <h3 id="sources">Sources</h3>
+      <ul class="srcs" id="srcs"></ul>
+    </article>
+  </main>
+
+  <footer>
+    <a href="https://github.com/hkalmans" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://x.com/HKalmans" target="_blank" rel="noopener">X</a>
+    <a href="https://www.linkedin.com/in/hudsonkalmans/" target="_blank" rel="noopener">LinkedIn</a>
+    <span class="mail"><span id="mailtxt"></span><button class="copy" id="copy">Copy</button></span>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const EMAIL = 'kalmanshudson@gmail.com';
+
+const PROJECTS = [
+  {t:'Relay', s:'Building', d:'An agent-native team chat, so people and AI agents can work in the same channels. Web app plus a Rust terminal client.', href:'https://github.com/hkalmans/relay', go:'Code'}
+];
+
+const PLACES = {
+  austin:{name:'Austin', tz:'America/Chicago', accent:'#e08a3c', alt:'A low brick café glowing at dusk under dark trees, with a lantern-lit patio, a bulb sign on the roof, a car out front and a shooting star overhead'},
+  seattle:{name:'Seattle', tz:'America/Los_Angeles', accent:'#4fb3a9', alt:'A ferry crossing the sound in the rain, with evergreens, a cottage and a snowy peak'},
+  irvine:{name:'SoCal', tz:'America/Los_Angeles', accent:'#c08ae0', alt:'A low glass office among palms, with a satellite on a test stand'},
+  bay:{name:'the Bay Area', label:'Bay Area', tz:'America/Los_Angeles', accent:'#e5603f', alt:'A red suspension bridge over the bay in drifting fog, with a row of painted houses on a hill and a sailboat'}
+};
+const ORDER = ['austin','seattle','irvine','bay'];
+
+// ---------- pixel icons ----------
+const PAL = {k:'#3a2a22',n:'#8a5a36',o:'#e08a3c',q:'#2a1d17',g:'#3f8f5f',h:'#2f6e49',t:'#6b4a30',w:'#cfd6de',y:'#e0b24a',b:'#4a6fb5',r:'#e0563f',f:'#ffb347',s:'#dfe4ea'};
+const ICONS = {
+  austin:["..........kk",".........kk.","........nk..",".......nn...","......nn....","..ooonn.....",".oooonoo....","oooqqooo....","ooqqqqoo....","oooqqooo....",".oooooo.....","..oooo......"],
+  seattle:[".....g......","....ggg.....","...gghgg....","....ggg.....","...ggggg....","..gghgggg...","...ggggg....","..ggggggg...",".gggghggggg.","ggggggggggg.",".....t......",".....t......"],
+  irvine:["............","......w.....",".....w......","....yyy.....","bb.yyyyy.bb.","bbbyyyyybbb.","bb.yyyyy.bb.","....yyy.....","............","............","............","............"],
+  bay:["...r....r...","...r....r...","...rrrrrr...","...r....r...","...rrrrrr...","...r....r...","...r....r...","rrrrrrrrrrrr","...r....r...","bbbbbbbbbbbb","bbbbbbbbbbbb","............"],
+  rocket:[".....s......","....sss.....","....sbs.....","....sss.....","....sss.....","...rsssr....","...rsssr....","....f.f.....","....f.f.....","............","............","............"]
+};
+function paintIcon(cv, rows){const c=cv.getContext('2d');rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(PAL[ch]){c.fillStyle=PAL[ch];c.fillRect(x,y,1,1)}}))}
+
+// ---------- voxel engine ----------
+const art = document.getElementById('art'), actx = art.getContext('2d');
+const S = 128, OX = 60, OY = 62;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hash = (x,y,z)=>{let n=x*374761393+y*668265263+z*2147483647;n=(n^(n>>>13))*1274126177;return ((n^(n>>>16))>>>0)/4294967296};
+const TINT = {day:[1,1,1], dusk:[1.06,.84,.78], night:[.4,.46,.74]};
+const cl = v=>v<0?0:v>255?255:v|0;
+const rgb = (c,m,t)=>`rgb(${cl(c[0]*m*t[0])},${cl(c[1]*m*t[1])},${cl(c[2]*m*t[2])})`;
+
+function World(){this.m=new Map()}
+World.prototype.k=(x,y,z)=>x+','+y+','+z;
+World.prototype.set=function(x,y,z,c,em){const j=.94+hash(x,y,z)*.12;this.m.set(this.k(x,y,z),{x,y,z,c:[c[0]*j,c[1]*j,c[2]*j],em})};
+World.prototype.has=function(x,y,z){return this.m.has(this.k(x,y,z))};
+World.prototype.get=function(x,y,z){return this.m.get(this.k(x,y,z))};
+World.prototype.box=function(x0,y0,z0,x1,y1,z1,c,em){for(let x=x0;x<x1;x++)for(let y=y0;y<y1;y++)for(let z=z0;z<z1;z++)this.set(x,y,z,c,em)};
+
+function voxel(ctx,v,mode){
+  const lit = v.em===true || (v.em==='night' && mode!=='day');
+  const t = lit?[1,1,1]:TINT[mode], c = lit&&v.ec?v.ec:v.c;
+  const sx = OX+(v.x-v.y)*2, sy = OY+(v.x+v.y)-v.z*2;
+  ctx.fillStyle=rgb(c,lit?1.05:1.12,t);ctx.fillRect(sx+1,sy,2,1);ctx.fillRect(sx,sy+1,4,1);
+  ctx.fillStyle=rgb(c,lit?.95:.84,t);ctx.fillRect(sx,sy+2,2,1);ctx.fillRect(sx+1,sy+3,1,1);
+  ctx.fillStyle=rgb(c,lit?.85:.64,t);ctx.fillRect(sx+2,sy+2,2,1);ctx.fillRect(sx+2,sy+3,1,1);
+}
+function drawWorld(ctx,w,mode){
+  const list=[...w.m.values()].filter(v=>!(w.has(v.x+1,v.y,v.z)&&w.has(v.x,v.y+1,v.z)&&w.has(v.x,v.y,v.z+1)));
+  list.sort((a,b)=>(a.x+a.y+a.z)-(b.x+b.y+b.z)||a.z-b.z);
+  list.forEach(v=>voxel(ctx,v,mode));
+}
+const sp = (x,y,z)=>[OX+(x-y)*2, OY+(x+y)-z*2];
+
+// ---------- scenes ----------
+const C = {
+  grass:[96,128,64], dgrass:[62,96,70], lawn:[112,150,82], road:[58,58,66], walk:[150,146,138], yellow:[230,196,80], white:[226,226,222],
+  brick:[150,70,52], dbrick:[110,52,40], warm:[255,196,110], wood:[122,88,60], bark:[90,64,44], leaf:[70,110,52], teal:[64,160,170],
+  water:[46,92,124], rock:[110,116,128], snow:[236,240,246], siding:[178,150,112], roof:[74,54,50], ever:[36,80,60], glass:[92,150,192],
+  cool:[200,228,255], concrete:[196,190,180], gold:[214,170,72], panel:[42,62,124], palm:[140,110,80], frond:[72,134,72], red:[200,60,52], dark:[34,34,40]
+};
+
+function oak(w,x,y,z0){
+  w.box(x,y,z0,x+2,y+2,z0+6,C.bark);
+  [[-3,0],[3,1],[0,-3],[1,3]].forEach(([dx,dy])=>{for(let i=1;i<=3;i++)w.set(x+Math.round(dx*i/3),y+Math.round(dy*i/3),z0+4+(i>>1),C.bark)});
+  for(let i=-7;i<=8;i++)for(let j=-7;j<=8;j++)for(let k=0;k<5;k++){
+    const d=(i-.5)**2/49+(j-.5)**2/49+(k-2)**2/6;
+    if(d<.55&&hash(x+i,y+j,k)>.12)w.set(x+i,y+j,z0+6+k,hash(i,j,k)>.7?[86,128,60]:C.leaf);
+  }
+}
+function evergreen(w,x,y,h){
+  w.box(x,y,1,x+1,y+1,3,C.bark);
+  for(let z=3;z<h;z++){const r=Math.floor((h-z)/2.6);for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++)if(i*i+j*j<=r*r+.5)w.set(x+i,y+j,z,(z+i)%3?C.ever:[46,96,70])}
+  w.set(x,y,h,C.ever);
+}
+function palm(w,x,y,h){
+  for(let z=1;z<h;z++)w.set(x+(z>h-3?1:0),y,z,C.palm);
+  const tx=x+1;
+  w.set(tx,y,h,C.frond);
+  [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1]].forEach(([dx,dy])=>{for(let i=1;i<=3;i++)w.set(tx+dx*i,y+dy*i,h-(i>2?1:0),C.frond)});
+}
+
+const SCENES = {
+  bay(){
+    const w=new World(), lights=[];
+    const OR=[192,58,44];
+    w.box(0,0,0,28,28,1,C.water);
+    for(let x=0;x<28;x++)for(let y=17;y<28;y++){const h=1+Math.round(1.5+1.5*Math.sin(x/4.5)+(y-17)/5);for(let z=1;z<=h;z++)w.set(x,y,z,z===h?C.dgrass:[96,84,64])}
+    for(let x=0;x<4;x++)for(let y=0;y<17;y++){const h=Math.round(4-x+Math.sin(y/3));for(let z=1;z<=h;z++)w.set(x,y,z,z===h?[120,120,80]:[110,96,72])}
+    for(let x=0;x<28;x++){w.set(x,8,8,OR);w.set(x,9,8,OR);w.set(x,10,8,[70,70,76]);if(x%4===1)lights.push(sp(x,10,9))}
+    for(const tx of [7,20]){for(let z=1;z<21;z++){w.set(tx,7,z,OR);w.set(tx,10,z,OR)}for(const z of [12,16,20])for(let y=7;y<11;y++)w.set(tx,y,z,OR);w.box(tx-1,6,0,tx+2,12,1,[150,150,150])}
+    const cab=x=>x<7?20-11*(7-x)/7:x>20?20-11*(x-20)/7:9+11*((x-13.5)/6.5)**2;
+    for(let x=0;x<28;x++){const z=Math.round(cab(x));for(const y of [7,10]){w.set(x,y,z,OR);if(x%4===2&&x>7&&x<20)for(let k=9;k<z;k++)w.set(x,y,k,[170,64,50])}}
+    const HC=[[226,160,172],[150,192,214],[240,210,140],[170,204,150],[204,172,224],[236,236,228]];
+    for(let i=0;i<6;i++){const x0=2+i*4,y0=19;let base=0;for(let z=1;z<14;z++)if(w.has(x0+1,y0+2,z))base=z;
+      w.box(x0,y0,base+1,x0+3,y0+3,base+6,HC[i]);
+      w.box(x0,y0,base+6,x0+3,y0+3,base+7,[90,64,60]);w.box(x0+1,y0,base+7,x0+2,y0+3,base+8,[90,64,60]);
+      w.set(x0+1,y0+2,base+3,C.warm,'night');w.set(x0+1,y0+2,base+5,C.warm,'night');w.set(x0+2,y0+1,base+4,C.warm,'night')}
+    const shimmer=[];for(let x=4;x<28;x++)for(let y=0;y<17;y++)if(!w.has(x,y,1))shimmer.push(sp(x,y,0));
+    const fog=Array.from({length:5},(_,i)=>[hash(i,5,5)*150-20,30+hash(i,6,6)*40,14+hash(i,7,7)*22]);
+    return {w, anim(ctx,f,mode){
+      ctx.fillStyle=mode==='night'?'rgba(150,190,230,.5)':'rgba(230,242,255,.7)';
+      shimmer.forEach(([x,y],i)=>{if(hash(i,f,3)<.04)ctx.fillRect(x+1,y+1,2,1)});
+      const bx=reduce?16:6+((f*.25)%18), sw=new World();
+      sw.box(Math.round(bx),13,1,Math.round(bx)+4,14,2,C.white);sw.box(Math.round(bx)+1,13,2,Math.round(bx)+2,14,7,[220,220,214]);sw.box(Math.round(bx)+2,13,2,Math.round(bx)+3,14,5,[240,240,236]);
+      drawWorld(ctx,sw,mode);
+      if(mode!=='day'){ctx.fillStyle='#ffd88c';lights.forEach(([x,y])=>ctx.fillRect(x+1,y+1,2,1))}
+      for(const tx of [7,20])if(f%8<4)voxel(ctx,{x:tx,y:7,z:21,c:[255,60,50],em:true},mode);
+      ctx.fillStyle=mode==='night'?'rgba(160,170,190,.12)':'rgba(236,240,246,.34)';
+      fog.forEach(([x,y,wd],i)=>{const fx=((x+(reduce?0:f*.4*(1+i%3)))%170)-20;ctx.fillRect(fx|0,y|0,wd|0,3);ctx.fillRect((fx+3)|0,(y-2)|0,(wd-6)|0,2);ctx.fillRect((fx+2)|0,(y+3)|0,(wd-4)|0,2)});
+    }};
+  },
+  austin(){
+    const w=new World(), lanterns=[], sign=[];
+    const glow=[255,190,110], brick=[150,82,60], band=[214,206,186];
+    w.box(0,0,0,28,28,1,C.road);
+    for(let x=0;x<28;x++){for(let y=15;y<18;y++)w.set(x,y,0,C.walk);if(x%5===0)for(let y=20;y<24;y++)w.set(x,y,0,C.white)}
+    for(let x=0;x<28;x++)for(let y=0;y<5;y++)w.set(x,y,0,C.dgrass);
+    [[4,2,12,5],[13,1,15,6],[22,2,13,5],[27,6,11,4]].forEach(([cx,cy,cz,r])=>{
+      w.box(cx,cy,1,cx+1,cy+1,cz-2,C.bark);
+      for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++)for(let k=-r;k<=r;k++)if(i*i+j*j+k*k*1.6<=r*r&&hash(cx+i,cy+j,k)>.15)w.set(cx+i,cy+j,cz+k,hash(i,j,k)>.6?[44,74,48]:[32,58,40]);
+    });
+    w.box(1,5,1,21,15,6,brick);
+    for(let x=1;x<21;x++){const glass=!(x<3||(x>=8&&x<10)||(x>=13&&x<15));for(let z=1;z<5;z++)w.set(x,14,z,glass?glow:brick,glass?'night':false)}
+    for(let y=5;y<14;y++)for(let z=1;z<5;z++)if(y%4===2&&z>1)w.set(20,y,z,glow,'night');
+    w.box(1,5,6,21,16,7,[70,70,74]); for(let x=1;x<21;x++){w.set(x,15,5,band);w.set(x,15,6,band)}
+    w.box(21,5,1,28,16,2,C.wood);
+    for(let x=21;x<28;x++)w.set(x,15,2,[90,64,44]); for(let y=5;y<16;y++)w.set(27,y,2,[90,64,44]);
+    for(const [px,py] of [[21,15],[27,15],[27,5]])w.box(px,py,2,px+1,py+1,6,[90,64,44]);
+    for(let x=21;x<28;x++){w.set(x,15,6,[90,64,44])} for(let y=5;y<16;y++)w.set(27,y,6,[90,64,44]);
+    for(let x=22;x<27;x+=2)for(let y=7;y<15;y+=3)lanterns.push({x,y,z:5,i:lanterns.length});
+    w.box(23,9,2,25,11,3,C.wood); w.set(22,12,2,C.dark);w.set(22,12,3,C.dark);w.set(25,13,2,[60,50,70]);w.set(25,13,3,[60,50,70]);
+    const H=[[3,8],[3,9],[3,10],[3,11],[3,12],[3,13],[7,8],[7,9],[7,10],[7,11],[7,12],[7,13],[4,10],[5,10],[6,10]];
+    const K=[[9,8],[9,9],[9,10],[9,11],[9,12],[9,13],[10,10],[11,11],[12,12],[13,13],[11,9],[12,8]];
+    [...H,...K].forEach(([x,z])=>sign.push({x,y:10,z}));
+    for(const x of [3,7,9,12])w.set(x,10,7,C.dark);
+    w.box(3,19,1,9,22,3,[52,72,150]); w.box(4,19,3,8,22,4,[36,44,80]); w.set(3,21,1,C.dark);w.set(8,21,1,C.dark);
+    return {w, anim(ctx,f,mode){
+      const lit=mode!=='day';
+      sign.forEach((b,i)=>voxel(ctx,{...b,c:lit?((i+f)%7?[235,240,255]:[150,160,190]):[200,200,196],em:lit},mode));
+      lanterns.forEach(l=>{const on=reduce||((f+l.i*3)%11)!==0;voxel(ctx,{...l,c:on?[255,206,120]:[150,110,70],em:on},mode)});
+      if(reduce)return;
+      const cyc=f%70, n=Math.floor(f/70);
+      if(cyc<12){const x0=70+hash(n,1,1)*55, y0=4+hash(n,2,2)*18;
+        for(let k=0;k<7;k++){const t=cyc-k*.6;if(t<0)continue;ctx.fillStyle=`rgba(255,250,235,${(1-k/7)*(mode==='day'?.55:.95)})`;ctx.fillRect((x0-t*4.2)|0,(y0+t*1.8)|0,k?1:2,1)}}
+    }};
+  },
+  seattle(){
+    const w=new World(), shimmer=[];
+    w.box(0,0,0,15,28,1,C.dgrass); w.box(15,0,0,28,28,1,C.water);
+    for(let x=0;x<11;x++)for(let y=0;y<11;y++){const d=Math.hypot(x-2,y-2),h=Math.round(15*(1-d/9));for(let z=1;z<=h;z++)w.set(x,y,z,z>h-3&&h>6?C.snow:C.rock)}
+    w.box(15,23,1,27,26,2,C.wood); for(let x=16;x<27;x+=3)w.set(x,26,0,C.bark);
+    w.box(14,22,1,15,23,8,C.dark); w.set(14,22,8,C.warm,true);
+    [[11,8,13],[6,13,11],[12,15,10],[3,24,12],[9,26,9],[13,3,12]].forEach(t=>evergreen(w,...t));
+    w.box(5,17,1,11,22,6,C.siding);
+    for(let k=0;k<4;k++)w.box(5+k,16,6+k,11-k,23,7+k,C.roof);
+    w.set(6,21,3,C.warm,'night');w.set(7,21,3,C.warm,'night');w.set(9,21,3,C.warm,'night');w.set(10,19,3,C.warm,'night');w.set(10,20,3,C.warm,'night');
+    w.box(8,21,1,9,22,4,[90,60,40]);
+    for(let x=15;x<28;x++)for(let y=0;y<28;y++)if(!w.has(x,y,1))shimmer.push(sp(x,y,0));
+    const drops=Array.from({length:46},(_,i)=>[hash(i,1,2)*S,hash(i,3,4)*S]);
+    return {w, anim(ctx,f,mode){
+      ctx.fillStyle=mode==='night'?'rgba(150,190,230,.55)':'rgba(220,240,255,.7)';
+      shimmer.forEach(([x,y],i)=>{if(hash(i,f,7)<.05)ctx.fillRect(x+1,y+1,2,1)});
+      const p=Math.round(reduce?4:4+4*Math.sin(f/18));
+      const fw=new World();
+      fw.box(19,p,1,25,p+11,3,C.white); for(let y=p;y<p+11;y++){fw.set(19,y,2,[40,120,80]);fw.set(24,y,2,[40,120,80])}
+      fw.box(20,p+2,3,24,p+9,6,C.white); for(let y=p+3;y<p+8;y+=2){fw.set(23,y,4,C.warm,'night');}for(let x=20;x<24;x+=2)fw.set(x,p+8,4,C.warm,'night');
+      fw.box(21,p+4,6,23,p+7,7,[70,70,76]);
+      drawWorld(ctx,fw,mode);
+      if(!reduce){ctx.fillStyle=mode==='night'?'rgba(170,190,220,.45)':'rgba(190,210,230,.6)';drops.forEach(d=>{d[1]=(d[1]+3)%S;d[0]=(d[0]+.6)%S;ctx.fillRect(d[0]|0,d[1]|0,1,2)})}
+    }};
+  },
+  irvine(){
+    const w=new World();
+    w.box(0,0,0,28,28,1,C.lawn);
+    for(let x=0;x<28;x++){for(let y=14;y<22;y++)w.set(x,y,0,C.concrete);for(let y=22;y<28;y++)w.set(x,y,0,x%5===0&&y<25?C.white:C.road)}
+    w.box(2,2,1,19,12,6,C.white); w.box(4,4,6,10,10,9,C.white);
+    for(let z of [2,3,4]){for(let x=2;x<19;x++)if(x%2)w.set(x,11,z,C.glass,'night');for(let y=2;y<12;y++)if(y%2)w.set(18,y,z,C.glass,'night')}
+    for(let z of [7,8]){for(let x=4;x<10;x++)w.set(x,9,z,C.glass,'night');for(let y=4;y<10;y++)w.set(9,y,z,C.glass,'night')}
+    w.box(14,5,6,15,6,8,[160,160,165]);for(let i=-1;i<=1;i++){w.set(13+1,5+i,8,C.white);w.set(14+i,5,9,C.white)}
+    w.box(22,16,1,24,18,4,[120,120,126]); w.box(21,15,4,25,19,8,C.gold); w.box(21,11,6,25,15,7,C.panel); w.box(21,19,6,25,23,7,C.panel);
+    [[1,15,9],[6,18,10],[25,4,11],[26,9,9]].forEach(p=>palm(w,...p));
+    w.box(8,24,1,13,26,3,C.red); w.box(9,24,3,12,26,4,[60,70,90]);
+    for(let x=0;x<17;x+=2)w.set(x,13,1,[86,130,70]);
+    return {w, anim(ctx,f,mode){
+      voxel(ctx,{x:23,y:17,z:8,c:f%6<3?[255,70,60]:[90,40,40],em:f%6<3},mode);
+      const ox=reduce?96:((f*1.2)%170)-20, oy=12+Math.sin(f/9)*2;
+      ctx.fillStyle='#e0b24a';ctx.fillRect(ox|0,oy|0,2,2);ctx.fillStyle='#4a6fb5';ctx.fillRect((ox|0)-3,(oy|0),3,1);ctx.fillRect((ox|0)+2,(oy|0)+1,3,1);
+      if(f%8<4){ctx.fillStyle='#ff5a4a';ctx.fillRect((ox|0)+1,(oy|0)-1,1,1)}
+    }};
+  }
+};
+
+// ---------- time of day ----------
+function localHour(tz){const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return g('hour')+g('minute')/60}
+function modeFor(tz){const h=localHour(tz);return h<6||h>=19.5?'night':(h>=17||h<7.5)?'dusk':'day'}
+const SKY = {
+  day:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg>',
+  dusk:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 11a4 4 0 0 1 8 0M1 13.5h14M8 2v3M2.5 6l1.5 1.2M13.5 6L12 7.2"/></svg>',
+  night:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10A5.5 5.5 0 0 1 6 3a5.5 5.5 0 1 0 7 7z"/></svg>'
+};
+const stars=Array.from({length:30},(_,i)=>[hash(i,9,9)*S|0,hash(i,8,8)*50|0]);
+
+// ---------- render loop ----------
+const buf=document.createElement('canvas');buf.width=buf.height=S;const b=buf.getContext('2d');
+const old=document.createElement('canvas');old.width=old.height=S;const o=old.getContext('2d');
+const cache={}; let cur, scene, mode, frame=0, trans=null;
+const blocks=[];for(let i=0;i<32*32;i++)blocks.push(i);
+
+function staticFor(id,m){const k=id+m;if(!cache[k]){const c=document.createElement('canvas');c.width=c.height=S;drawWorld(c.getContext('2d'),scene.w,m);cache[k]=c}return cache[k]}
+
+function render(){
+  b.clearRect(0,0,S,S);
+  if(mode==='night'){b.fillStyle='rgba(255,255,240,.8)';stars.forEach(([x,y],i)=>{if(reduce||hash(i,frame>>2,1)>.25)b.fillRect(x,y,1,1)})}
+  b.drawImage(staticFor(cur,mode),0,0);
+  scene.anim(b,frame,mode);
+  actx.clearRect(0,0,S,S);
+  if(trans){
+    const n=Math.min(blocks.length,Math.floor((performance.now()-trans)/420*blocks.length));
+    actx.drawImage(old,0,0);
+    for(let i=0;i<n;i++){const k=blocks[i],x=(k%32)*4,y=(k>>5)*4;actx.clearRect(x,y,4,4);actx.drawImage(buf,x,y,4,4,x,y,4,4)}
+    if(n>=blocks.length)trans=null;
+  } else actx.drawImage(buf,0,0);
+}
+
+let last=0;
+function loop(t){if(t-last>120||trans){if(t-last>120){frame++;last=t}render()}requestAnimationFrame(loop)}
+
+function setPlace(id,push){
+  if(id===cur)return;
+  if(cur&&!reduce){o.clearRect(0,0,S,S);o.drawImage(art,0,0);for(let i=blocks.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[blocks[i],blocks[j]]=[blocks[j],blocks[i]]}trans=performance.now()}
+  cur=id; scene=SCENES[id](); const P=PLACES[id]; mode=modeFor(P.tz);
+  document.documentElement.style.setProperty('--accent',P.accent);
+  art.setAttribute('aria-label',P.alt);
+  document.querySelectorAll('.place').forEach(e=>e.setAttribute('aria-pressed',e.dataset.p===id));
+  document.querySelectorAll('.icons button').forEach(e=>e.setAttribute('aria-checked',e.dataset.p===id));
+  tick();
+  if(reduce)render();
+}
+function tick(){
+  const P=PLACES[cur];
+  document.getElementById('clock').textContent=new Intl.DateTimeFormat('en-US',{timeZone:P.tz,hour:'numeric',minute:'2-digit'}).format(new Date());
+  document.getElementById('where').textContent='in '+P.name;
+  document.getElementById('sky').innerHTML=SKY[modeFor(P.tz)];
+  const m=modeFor(P.tz);if(m!==mode){mode=m;if(reduce)render()}
+}
+
+const icons=document.getElementById('icons');
+icons.innerHTML=ORDER.map(id=>`<button role="radio" data-p="${id}" aria-label="${PLACES[id].label||PLACES[id].name}" aria-checked="false"><canvas width="12" height="12" data-icon="${id}"></canvas></button>`).join('');
+document.querySelectorAll('canvas[data-icon]').forEach(c=>paintIcon(c,ICONS[c.dataset.icon]));
+document.querySelectorAll('[data-p]').forEach(e=>e.addEventListener('click',()=>setPlace(e.dataset.p)));
+icons.addEventListener('keydown',e=>{const i=ORDER.indexOf(cur);let n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%4;if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i+3)%4;if(n!==null){e.preventDefault();setPlace(ORDER[n]);icons.children[n].focus()}});
+
+setPlace('bay');
+setInterval(tick,30000);
+if(!reduce)requestAnimationFrame(loop);
+
+// ---------- toys ----------
+const toast=document.getElementById('toast');let tt;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)}
+
+document.getElementById('launch').addEventListener('click',e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  const c=document.createElement('canvas');c.width=12;c.height=20;c.className='rocket';
+  const g=c.getContext('2d');
+  c.style.left=(r.left+2)+'px';c.style.top=(r.top-8)+'px';document.body.appendChild(c);
+  const t0=performance.now();
+  (function fly(t){const s=(t-t0)/1000;
+    g.clearRect(0,0,12,20);paintIcon(c,ICONS.rocket);
+    g.fillStyle=Math.random()>.5?'#ffb347':'#ff6a3c';g.fillRect(4,9,1,2+Math.random()*4|0);g.fillRect(6,9,1,2+Math.random()*4|0);
+    const y=reduce?0:-(s*s*420), x=reduce?Math.sin(s*30)*2:Math.sin(s*3)*6;
+    c.style.transform=`translate(${x}px,${y}px)`;
+    if(!reduce&&Math.random()>.4){const p=document.createElement('div');p.className='goo';Object.assign(p.style,{left:(r.left+8+x)+'px',top:(r.top+12+y)+'px',width:'4px',height:'4px',background:'var(--faint)',transition:'opacity .8s,transform .8s'});document.body.appendChild(p);requestAnimationFrame(()=>{p.style.opacity=0;p.style.transform='scale(2.5)'});setTimeout(()=>p.remove(),850)}
+    if(s<(reduce?.6:2))requestAnimationFrame(fly);else c.remove();
+  })(t0);
+});
+
+const mailtxt=document.getElementById('mailtxt');
+if(EMAIL){mailtxt.innerHTML='';const a=document.createElement('a');a.href='mailto:'+EMAIL;a.textContent=EMAIL;mailtxt.appendChild(a)}
+else mailtxt.innerHTML='<span class="fill">your email</span>';
+document.getElementById('copy').addEventListener('click',async()=>{
+  if(!EMAIL)return say('Add your email first');
+  try{await navigator.clipboard.writeText(EMAIL);say('Email copied')}catch(_){say(EMAIL)}
+});
+
+// ---------- projects + routing ----------
+document.getElementById('projlist').innerHTML=PROJECTS.map(p=>`<li><h2>${p.t}<span>${p.s}</span></h2><p>${p.d}</p>${p.href?`<a class="go" href="${p.href}" target="_blank" rel="noopener">${p.go}</a>`:''}</li>`).join('');
+// ---------- article: lakehouse napkin math ----------
+const R='<span class="r">rough</span>';
+const LADDER=[['Kafka produce to consume, p99',5,'5 ms'],['S3 Express GET',5,'~5 ms'],['S3 Standard first byte',150,'100–200 ms',1],['Read 1 GB on one 12.5 Gb/s node',700,'~0.7 s'],['Iceberg commit',1000,'~1 s'],['Snowflake resume, billed minimum',60000,'60 s'],['Streaming table freshness',60000,'~60 s',1],['Scan 2 TB, 16 nodes',85000,'~85 s']];
+document.getElementById('ladder').innerHTML=LADDER.map(([l,ms,t,h])=>`<div class="row"><div>${l}</div><div><div class="bar${h?' hot':''}" style="width:${Math.max(2,Math.log10(ms)/5*100)}%"><span>${t}</span></div></div></div>`).join('');
+const LAT=[
+ ['S3 Standard GET, first byte','100–200 ms','AWS S3 docs'],
+ ['S3 request rate per prefix','3,500 writes/s, 5,500+ reads/s','AWS S3 docs; scales up gradually, 503s while it does'],
+ ['S3 to one EC2 instance','up to 100 Gb/s (12.5 GB/s)','AWS S3 docs'],
+ ['S3 single GET stream','50–100 MB/s '+R,'Parallel ranged GETs to go faster'],
+ ['S3 LIST','tens of ms per page '+R+', 1,000 keys per call','S3 API page size'],
+ ['S3 Express One Zone GET','single-digit ms, up to 10x S3 Standard','AWS'],
+ ['Columnar scan, one core, in memory','0.5–2 GB/s decompressed '+R,'Engine and query dependent'],
+ ['Kafka produce to consume, p99','5 ms at 200 MB/s','Confluent, 3 × i3en.2xlarge, RF 3'],
+ ['Kafka cluster peak','605 MB/s','Same 3-broker cluster, acks=all'],
+ ['Kafka, one partition','tens of MB/s','Confluent (2015)'],
+ ['MSK, 3 × m7g.2xlarge, RF 3','~200 MB/s recommended sustained','AWS MSK sizing guide'],
+ ['Replicate 1,000 partitions broker to broker','+20 ms','Confluent (2015, ZooKeeper era)'],
+ ['Iceberg commit (write metadata, swap pointer)','0.1–1 s, more on retries '+R,'Catalog dependent'],
+ ['Snowflake warehouse resume','60 s billed minimum, per-second after','Snowflake docs'],
+ ['Compact 1 MB files to 512 MB','up to 3.2x faster queries, 8.5x fewer read requests','AWS S3 Tables, 3 TB TPC-DS']];
+const COST=[
+ ['S3 Standard storage','$0.023 /GB-month','$23 /TB-month. AWS via Filebase; first 50 TB'],
+ ['S3 Standard-IA, Glacier Instant','$0.0125, $0.004 /GB-month','Filebase'],
+ ['S3 Express One Zone storage','$0.11 /GB-month','~5x Standard. AWS, Apr 2025'],
+ ['S3 PUT / GET','$0.005 / $0.0004 per 1k','$5 per 1M PUTs, $0.40 per 1M GETs. AWS (GET on page; PUT is long-standing list '+R+')'],
+ ['S3 Express PUT / GET','$0.00113 / $0.00003 per 1k','+$0.0032 /GB up, $0.0006 /GB down. AWS, Apr 2025'],
+ ['Cross-AZ transfer','$0.01 /GB each way','$0.02 per GB crossing. AWS (2021 post)'],
+ ['Cross-region transfer','$0.01–0.02 /GB','AWS'],
+ ['Internet egress','$0.09 /GB','$90 /TB; first 100 GB/month free. AWS via Filebase'],
+ ['EC2 compute, m7i on-demand','$0.2016 /h for 4 vCPU','$0.05 /vCPU-h; spot ~$0.023. Vantage'],
+ ['BigQuery on-demand query','$6.25 /TiB scanned','Logical bytes of columns read; 1 TiB/month free. Google'],
+ ['BigQuery slots','$0.04 / $0.06 / $0.10 per slot-h','Standard / Enterprise / Enterprise Plus. Google'],
+ ['BigQuery storage, logical','$0.023 /GiB-month','$0.016 after 90 days unchanged. Google (hourly rate × 730)'],
+ ['BigQuery storage, physical','$0.040 /GiB-month','$0.020 long-term; cheaper above 1.74x compression. Google (hourly rate × 730)'],
+ ['Snowflake credit','$2 / $3 / $4','Standard / Enterprise / Business Critical. Snowflake'],
+ ['Snowflake warehouse','X-Small = 1 credit/h','Doubles per size; 4X-Large = 128. Snowflake'],
+ ['Snowflake storage','$23 /TB-month','Compressed bytes. Snowflake'],
+ ['Databricks DBU','$0.15 jobs, $0.22 SQL classic, $0.55 SQL pro','Classic DBUs exclude the VM bill. Flexera'],
+ ['Databricks serverless DBU','$0.70 SQL, $0.35 jobs','VM included. Flexera']];
+const FMT=[
+ ['Iceberg target file size','512 MB','Default write.target-file-size-bytes. Iceberg docs'],
+ ['Parquet row group (Iceberg default)','128 MB','Unit of parallel read and skip. Iceberg docs'],
+ ['Parquet page','1 MB','Unit of decode and page-index skip. Iceberg docs'],
+ ['Iceberg read split','128 MB','One task per split. Iceberg docs'],
+ ['Iceberg default codec','zstd','Iceberg docs'],
+ ['Uncompressed to zstd','~79% smaller (~5x)','Uber production tables'],
+ ['Snappy to zstd','~39% smaller','Often less CPU per query too. Uber'],
+ ['gzip to zstd','~7% smaller','Mostly a speed win. Uber'],
+ ['Typical structured data','2–10x','Already compressed or encrypted data: 1x. napkin-math'],
+ ['S3 Tables compaction target','512 MB (64–512 MB)','AWS'],
+ ['Kafka partitions per broker','2,000–4,000','Older guidance; KRaft raises the ceiling '+R+'. Confluent (2015)'],
+ ['Kafka leader failover','~5 ms per partition','2,000-partition broker: seconds of unavailability. Confluent (2015)']];
+const numRows=(id,rows)=>{document.getElementById(id).innerHTML=rows.map(([k,v,n])=>`<div><span class="k">${k}</span><span class="v">${v}</span><span class="n">${n}</span></div>`).join('')};
+numRows('t-lat',LAT);numRows('t-cost',COST);numRows('t-fmt',FMT);
+const SRCS=[
+ ['AWS S3 performance best practices','https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html'],
+ ['AWS: S3 Express One Zone price cuts (Apr 2025)','https://aws.amazon.com/blogs/aws/up-to-85-price-reductions-for-amazon-s3-express-one-zone'],
+ ['AWS S3 pricing','https://aws.amazon.com/s3/pricing/'],
+ ['Filebase: S3 pricing in 2026','https://filebase.com/blog/aws-s3-pricing-in-2026-what-youll-actually-pay/'],
+ ['AWS: data transfer costs for managed databases (2021)','https://aws.amazon.com/blogs/architecture/exploring-data-transfer-costs-for-aws-managed-databases'],
+ ['Vantage: m7i.xlarge pricing','https://instances.vantage.sh/aws/ec2/m7i.xlarge'],
+ ['Google BigQuery pricing','https://cloud.google.com/bigquery/pricing'],
+ ['Snowflake pricing guide','https://snowflake.com/pricing/pricing-guide'],
+ ['Snowflake warehouse sizes','https://docs.snowflake.com/en/user-guide/warehouses-overview'],
+ ['Flexera: Databricks pricing guide (Oct 2026)','https://www.flexera.com/blog/finops/databricks-pricing-guide/'],
+ ['Apache Iceberg configuration','https://iceberg.apache.org/docs/latest/configuration/'],
+ ['AWS: S3 Tables compaction benchmark','https://aws.amazon.com/blogs/storage/how-amazon-s3-tables-use-compaction-to-improve-query-performance-by-up-to-3-times'],
+ ['Uber: ZSTD on Parquet at scale','https://www.uber.com/en-US/blog/cost-efficiency-big-data/'],
+ ['Confluent: Kafka performance benchmark','https://developer.confluent.io/learn/kafka-performance'],
+ ['Confluent: choosing partition counts (2015)','https://www.confluent.io/blog/how-to-choose-the-number-of-topicspartitions-in-a-kafka-cluster/'],
+ ['AWS: right-sizing MSK clusters','https://aws.amazon.com/blogs/big-data/best-practices-for-right-sizing-your-apache-kafka-clusters-to-optimize-performance-and-cost/'],
+ ['Simon Eskildsen: napkin-math, the format this piece follows','https://github.com/sirupsen/napkin-math']];
+document.getElementById('srcs').innerHTML=SRCS.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('');
+
+const VIEWS=['about','projects','writing','lakehouse-napkin-math'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'about';
+  VIEWS.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
+  const navv=v==='lakehouse-napkin-math'?'writing':v;
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+navv));
+  if(h)scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
 </body>
 </html>
