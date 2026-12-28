@@ -53,6 +53,7 @@ footer .mail{display:flex;gap:8px;align-items:center}
 .post .lede{color:var(--ink);font-size:18px}
 .post h3{color:var(--ink);font-size:17px;font-weight:600;margin:38px 0 8px}
 .post b{color:var(--ink);font-weight:500}
+.post code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
 .r{display:inline-block;font-size:12px;font-weight:500;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 4px;line-height:1.4;vertical-align:1px}
 .ladder .row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:14px}
 .ladder .row>div:last-child{padding-right:4.6em}
@@ -117,9 +118,68 @@ figure{position:fixed;right:28px;bottom:28px;margin:0;width:384px;display:flex;f
 
     <section id="v-writing" hidden>
       <ul class="proj">
+        <li><h2><a href="#tanker">Tanker: a Databricks for hardware test data</a><span>Dec 2026</span></h2><p>A side project: hardware test runs stored as Vortex files in the customer's own bucket, with search, plots, comparisons, SQL and checks on top.</p><a class="go" href="#tanker">Read</a></li>
         <li><h2><a href="#lakehouse-napkin-math">Lakehouse napkin math</a><span>Dec 2026</span></h2><p>Reference numbers for estimating object storage, Parquet, Iceberg, warehouses and Kafka on the back of an envelope.</p><a class="go" href="#lakehouse-napkin-math">Read</a></li>
       </ul>
     </section>
+
+    <article id="v-tanker" class="post" hidden>
+      <a class="back" href="#writing">← Writing</a>
+      <h2 class="title">Tanker: a Databricks for hardware test data</h2>
+      <p class="meta">December 28, 2026</p>
+      <p class="lede">Hardware teams make their most valuable data and then lose it in folders.</p>
+      <p>A propulsion team runs a hot fire. The DAQ writes a TDMS or CSV file, someone copies it to a share drive, and the analysis happens in a one-off script on a laptop. Finding last month's run means searching directory trees. Comparing unit 14 to unit 9 means lining up two files by hand. Nobody reruns last quarter's checks against today's run.</p>
+      <p>Nominal and Sift fix a lot of this as managed platforms that keep your data in their storage. I wanted the Databricks version: open files in the customer's own bucket, a fast shared engine, and the tools on top. That's Tanker, a side project I built today.</p>
+
+      <h3 id="what">What it does</h3>
+      <p>The core object is a <b>run</b>: one test of one unit on one rig, with its channels, metadata and events. Continuous site telemetry gets sealed as one run per site per day, so a battery cell test and a month of solar plant data fit the same model.</p>
+      <ul class="rules">
+        <li><b>Ingest.</b> A small agent on the DAQ PC, <code>tanker push</code>, watches the output folder and uploads CSV, TDMS or HDF5. The server converts each file to Vortex, writes it to the customer's bucket and registers the run in a Postgres catalog.</li>
+        <li><b>Find and plot.</b> Search runs by unit, rig, site, tag or channel peak. Plots read min/max pyramids built at ingest, so a full run draws without touching raw samples.</li>
+        <li><b>Compare.</b> Overlay runs aligned on start, an event or a trigger, with peak, mean, RMS, rise time and settling time per run.</li>
+        <li><b>Query.</b> SQL over every run through embedded DuckDB, plus a Python SDK that returns Arrow.</li>
+        <li><b>Check.</b> SQL gates run when a run lands, store pass, warn or fail as events on the run, and post failures to Slack.</li>
+      </ul>
+      <p>It also splits very large shots across ingest nodes, streams live data from site gateways, and has an analyst that answers questions with SQL it shows you. The UI is black with neon red and pink traces, and alarms show up as blocky pixel glitches, so a problem reads as a break in the signal.</p>
+
+      <h3 id="vortex">Why Vortex</h3>
+      <p>Test data is written once and read many times, usually a few channels over a short window. <a href="https://vortex.dev" target="_blank" rel="noopener">Vortex</a> is an open columnar file format built for that read pattern: fast random access, encodings made for floats and timestamps, and compute on compressed data.</p>
+      <p>Vortex is a file format, not a database, and that fits. Runs never change, so v1 needs no table format at all. Vortex files hold the samples and Postgres holds everything about them. Because the files are open, customers can read them from DuckDB, Spark or Polars without going through Tanker.</p>
+
+      <h3 id="design">Design calls</h3>
+      <ul class="rules">
+        <li><b>The run is the unit of storage.</b> Vortex has no append path, so each run is written once when it ends and never edited.</li>
+        <li><b>Hybrid channel layout.</b> Dense channels go in wide tables, one column per channel and one table per sample rate. Sparse ones like alarms and contactor state go in a single long (time, channel, value) table.</li>
+        <li><b>Go with embedded DuckDB.</b> DuckDB has an official Go client, and customers' notebooks use the same engine on the same files. DataFusion from Go only has an unofficial binding.</li>
+        <li><b>A small Rust bridge for Vortex.</b> Writes and scans go through Rust over Arrow's C stream interface, so ingest runs at native speed and needs no extension download.</li>
+        <li><b>The customer's bucket from day one.</b> Tanker runs as one Go binary in my cloud and reads their bucket through a cross-account role. The data never lives only with me.</li>
+      </ul>
+
+      <h3 id="results">How it did</h3>
+      <p>I tested it end to end on public data from NREL: one utility-scale solar plant, PVDAQ system 7333, for June 2017. That's 24 historian CSVs, 3.1 GB, sealed into 30 site-day runs. The cell-test numbers come from a synthetic campaign, since the public data lake I used has no battery cycling data. Everything ran on 4 shared cores.</p>
+      <div class="nums">
+        <div><span class="k">Plot a full run</span><span class="v">4 to 5 ms</span><span class="n">Target under 200 ms</span></div>
+        <div><span class="k">Plot frame on a 100M-sample channel</span><span class="v">3 to 42 ms</span><span class="n">Target under 200 ms</span></div>
+        <div><span class="k">One channel across 1,000 runs</span><span class="v">1.1 to 2.0 s</span><span class="n">Target under 5 s</span></div>
+        <div><span class="k">Ingest, cell-test files</span><span class="v">280 to 340 MB/s</span><span class="n">Per file. Target 1 GB/s per node</span></div>
+        <div><span class="k">Ingest, solar telemetry</span><span class="v">46 MB/s</span><span class="n">Median per file, split into days. About 200 MB/s as one run</span></div>
+        <div><span class="k">Stored size, solar month</span><span class="v">1.39 GB</span><span class="n">45% of the source CSVs, 1.65x Parquet's size</span></div>
+        <div><span class="k">Stored size, cell campaign</span><span class="v">0.20 GB</span><span class="n">21% of the source files</span></div>
+      </div>
+      <p>The read side clears every target, and ingest is the part still to tune. 1 GB/s per node needs about 8 cores for cell data, and historian telemetry costs about twice the CPU per byte, because blank cells expand into null slots that the writer still encodes. Splitting a month into days also hurts, since the Vortex writer pays a fixed cost per file and column.</p>
+      <p>Size is the other open tradeoff. Vortex's compact preset got the solar data under Parquet's size in an earlier test, for about 40% more write CPU. For telemetry a site keeps for years, that trade looks worth making.</p>
+
+      <h3 id="build">How I built it</h3>
+      <p>I wrote the PRD first, then skipped the usual milestone-by-milestone plan and pointed as many coding agents as I could at the whole thing at once. Seven builders worked in parallel, each on its own branch and its own part of the spec, and their work merged into one pull request about 90 minutes later. The PRD did the coordinating: every agent worked from the same spec and the same success metrics.</p>
+
+      <h3 id="next">What's next</h3>
+      <ul class="rules">
+        <li><b>Iceberg tables.</b> Expose runs as Iceberg tables once Iceberg's Vortex proposal lands upstream. This is the one milestone not built.</li>
+        <li><b>Faster ingest.</b> Profile the write path and get to 1 GB/s per node.</li>
+        <li><b>Accounts and login.</b></li>
+        <li><b>Real data.</b> Runs from a battery storage team instead of a public dataset.</li>
+      </ul>
+    </article>
 
     <article id="v-lakehouse-napkin-math" class="post" hidden>
       <a class="back" href="#writing">← Writing</a>
@@ -575,10 +635,11 @@ const SRCS=[
  ['Simon Eskildsen: napkin-math, the format this piece follows','https://github.com/sirupsen/napkin-math']];
 document.getElementById('srcs').innerHTML=SRCS.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('');
 
-const VIEWS=['about','projects','writing','lakehouse-napkin-math'];
+const VIEWS=['about','projects','writing','lakehouse-napkin-math','tanker'];
+const POSTS=['lakehouse-napkin-math','tanker'];
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'about';
   VIEWS.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
-  const navv=v==='lakehouse-napkin-math'?'writing':v;
+  const navv=POSTS.includes(v)?'writing':v;
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+navv));
   if(h)scrollTo(0,0)}
 addEventListener('hashchange',route);route();
