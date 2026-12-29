@@ -168,7 +168,7 @@ figure{position:fixed;right:28px;bottom:28px;margin:0;width:384px;display:flex;f
     <article id="v-tanker" class="post tk" hidden>
       <a class="back" href="#writing">← Writing</a>
       <h2 class="title">Tanker: a Databricks for hardware test data</h2>
-      <p class="meta">December 28, 2026. Updated December 29.</p>
+      <p class="meta">December 28, 2026</p>
       <p class="lede">Hardware teams make their most valuable data and then lose it in folders.</p>
 
       <div class="tk-flow" role="img" aria-label="Tanker's data path: DAQ files go through the tanker push agent into Tanker, which writes Vortex files to your bucket, where the UI, SQL, Iceberg engines and notebooks read them.">
@@ -190,10 +190,33 @@ figure{position:fixed;right:28px;bottom:28px;margin:0;width:384px;display:flex;f
         <li><b>Find and plot.</b> Search runs by unit, rig, site, tag or channel peak. Plots read min/max pyramids built at ingest, so a full run draws without touching raw samples.</li>
         <li><b>Compare.</b> Overlay runs aligned on start, an event or a trigger, with peak, mean, RMS, rise time and settling time per run.</li>
         <li><b>Query.</b> SQL over every run through embedded DuckDB, plus a Python SDK that returns Arrow.</li>
-        <li><b>Iceberg.</b> Every run is also an Iceberg table behind a read-only REST catalog, so Iceberg engines like Spark, Trino and PyIceberg can read runs straight from the bucket. PyIceberg is the one I've checked end to end.</li>
+        <li><b>Iceberg.</b> Every run is also an Iceberg table behind a read-only REST catalog, so Iceberg engines read runs straight from the bucket. I've checked PyIceberg, Spark and Trino end to end.</li>
         <li><b>Check.</b> SQL gates run when a run lands, store pass, warn or fail as events, and post failures to Slack.</li>
       </ul>
       <p>Accounts are built in, with browser sessions and API tokens, so a deployment needs no outside identity service. The UI is black with neon red and pink traces, and alarms show up as blocky pixel glitches, so a problem reads as a break in the signal.</p>
+
+      <h3 id="tk-demo">Real data to play with</h3>
+      <p><code>make demo</code> sets up everything on a laptop. It downloads about 415 MB of public data, creates the database and the first admin, loads 168 runs and serves the app. Nothing in it is simulated.</p>
+      <div class="tk-fig">
+        <p class="tk-h">168 demo runs from six public datasets</p>
+        <div class="tk-rows" role="img" aria-label="Demo runs per dataset: A123 LFP cell 7, Stanford LFP pulse sweeps 4, 20 on-road EVs 85, 893 kilowatt farm solar array 31, 4.7 megawatt solar plant 30, solar trough wind loads 11.">
+<span class="lab">A123 LFP cell, 7 temperatures</span><span class="tk-track"><span class="tk-bar hot" style="width:7.8%" title="7 runs"></span></span><span class="val">7</span>
+<span class="lab">Stanford LFP pulse sweeps</span><span class="tk-track"><span class="tk-bar hot" style="width:4.4%" title="4 runs"></span></span><span class="val">4</span>
+<span class="lab">20 on-road EVs</span><span class="tk-track"><span class="tk-bar hot" style="width:94.4%" title="85 runs"></span></span><span class="val">85</span>
+<span class="lab">893 kW farm solar array</span><span class="tk-track"><span class="tk-bar hot" style="width:34.4%" title="31 runs"></span></span><span class="val">31</span>
+<span class="lab">4.7 MW solar plant</span><span class="tk-track"><span class="tk-bar hot" style="width:33.3%" title="30 runs"></span></span><span class="val">30</span>
+<span class="lab">Solar trough wind loads</span><span class="tk-track"><span class="tk-bar hot" style="width:12.2%" title="11 runs"></span></span><span class="val">11</span>
+          <span class="tk-axis"><span style="left:0%">0</span><span style="left:33.3%">30</span><span style="left:66.7%">60</span><span style="left:100%">90</span></span><span class="tk-at">Runs loaded by make demo</span>
+        </div>
+        <p class="tk-cap">Each EV run is one charge session, each solar run is one site day, and each cell run is one test. The full set loads 1,487 runs.</p>
+      </div>
+      <ul class="rules">
+        <li><b>Battery cells.</b> A commercial A123 LFP cell through dynamic tests from -25 to 45 C, and Stanford LFP cells through sine-pulse sweeps across the state of charge.</li>
+        <li><b>EV fleet.</b> 29 months of charging from 20 on-road EVs. The capacity query shows each pack fading from about 135 Ah to 114 Ah, and the capacity check turns to warn as packs cross 80% of nominal.</li>
+        <li><b>Solar.</b> Two NREL PVDAQ plants. The inverter check catches one inverter on the farm array that produced nothing most days, and a pyranometer check catches two sensors at the 4.7 MW plant disagreeing from mid-June.</li>
+        <li><b>Wind loads.</b> Strain gages and accelerometers on parabolic trough collectors at Nevada Solar One, 20 Hz, with the wind mast alongside.</li>
+      </ul>
+      <p>Public battery storage site telemetry doesn't exist as a download, so the solar plants stand in for the site side.</p>
 
       <h3 id="tk-vortex">Why Vortex</h3>
       <p>Test data is written once and read many times, usually a few channels over a short window. <a href="https://vortex.dev" target="_blank" rel="noopener">Vortex</a> is an open columnar file format built for that read pattern: fast random access, encodings made for floats and timestamps, and compute on compressed data.</p>
@@ -209,7 +232,7 @@ figure{position:fixed;right:28px;bottom:28px;margin:0;width:384px;display:flex;f
       </ul>
 
       <h3 id="tk-results">How it did</h3>
-      <p>I tested it on public data from NREL: one utility-scale solar plant, PVDAQ system 7333, for June 2017. That's 24 historian CSVs, 3.1 GB, sealed into 30 site-day runs. The cell-test numbers come from a synthetic campaign of 8 cells over 48 hours, since the public data lake I used has no battery cycling data. Everything ran on 4 vCPUs.</p>
+      <p>I tested it on public data from NREL: one utility-scale solar plant, PVDAQ system 7333, for June 2017. That's 24 historian CSVs, 3.1 GB, sealed into 30 site-day runs. The cell-test throughput comes from a synthetic campaign of 8 cells over 48 hours at 10 Hz. Everything ran on 4 vCPUs.</p>
 
       <div class="tk-fig">
         <p class="tk-h">Reads use a small share of their time budget</p>
@@ -229,7 +252,7 @@ figure{position:fixed;right:28px;bottom:28px;margin:0;width:384px;display:flex;f
           <span class="lab">Solar telemetry</span><span class="tk-track t"><span class="tk-bar hot" style="width:20.5%" title="205 MB/s, 49 MB/s per core"></span><span class="tk-glitch" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="val">205 MB/s</span>
           <span class="tk-axis"><span style="left:0%">0</span><span style="left:25%">250</span><span style="left:50%">500</span><span style="left:75%">750</span><span style="left:100%">1,000</span></span><span class="tk-at">Ingest throughput, MB/s</span>
         </div>
-        <p class="tk-cap">Source megabytes converted per second on 4 vCPUs with nothing else running. The dashed line is the 1 GB/s per node target.</p>
+        <p class="tk-cap">Source megabytes converted per second on 4 vCPUs with nothing else running, measured with the balanced profile. The dashed line is the 1 GB/s per node target.</p>
       </div>
 
       <p>The read side clears every target, and ingest is the part still to tune. Per core, Tanker converts about 100 MB/s of cell data and 49 MB/s of historian telemetry, so 1 GB/s per node takes about 10 cores for cells and 20 for telemetry. Telemetry costs more because blank historian cells expand into null slots that the writer still encodes.</p>
@@ -252,39 +275,45 @@ figure{position:fixed;right:28px;bottom:28px;margin:0;width:384px;display:flex;f
 
       <p>The biggest win was in file writes, not encoding. Vortex's writer handed every segment to a thread pool and woke a thread each time. Site days mean many small files, so those wakeups cost more CPU than the encoding did. Writing through a buffer on the writer's own task, plus mimalloc, cut server ingest CPU from 7.4 to 4.9 seconds per 100 MB.</p>
 
-      <h3 id="tk-size">How Vortex compares on size</h3>
+      <h3 id="tk-size">Compression per kind of data</h3>
+      <p>Tanker now picks Vortex's compression by what the data is for. Site telemetry is kept for years, so site days use Vortex's compact preset. Test runs arrive in bursts, so they use the fast profile, which spends the least CPU per byte.</p>
       <div class="tk-fig">
-        <p class="tk-h">Stored size against the source files</p>
+        <p class="tk-h">Stored size by compression profile</p>
         <ul class="tk-legend" aria-hidden="true">
-          <li><i style="background:var(--tk-red)"></i>Vortex, Tanker's settings</li>
-          <li><i style="background:var(--tk-gray)"></i>Source and other formats</li>
+          <li><i style="background:var(--tk-red)"></i>Tanker's default for that data</li>
+          <li><i style="background:var(--tk-gray)"></i>Other profiles and Parquet</li>
         </ul>
-        <div class="tk-rows" role="img" aria-label="Stored size as a share of the source files. Solar month: source CSVs 3,098 megabytes, Vortex with Tanker's settings 1,140, Parquet with zstd 587, Vortex compact preset 469. Cell campaign: source files 946 megabytes, Vortex 187, Parquet 173, Vortex compact 40.">
-          <span class="grp">Solar month, 24 historian CSVs</span>
-          <span class="lab">Source CSVs</span><span class="tk-track"><span class="tk-bar" style="width:100%" title="3,098 MB"></span></span><span class="val">3,098 MB</span>
-          <span class="lab">Vortex, Tanker</span><span class="tk-track"><span class="tk-bar hot" style="width:36.8%" title="1,140 MB, 37% of source"></span></span><span class="val">1,140 MB</span>
-          <span class="lab">Parquet, zstd</span><span class="tk-track"><span class="tk-bar" style="width:18.9%" title="587 MB, 19% of source"></span></span><span class="val">587 MB</span>
-          <span class="lab">Vortex, compact</span><span class="tk-track"><span class="tk-bar" style="width:15.1%" title="469 MB, 15% of source"></span></span><span class="val">469 MB</span>
-          <span class="grp">Cell campaign, 4 CSV and 4 TDMS files</span>
-          <span class="lab">Source files</span><span class="tk-track"><span class="tk-bar" style="width:100%" title="946 MB"></span></span><span class="val">946 MB</span>
-          <span class="lab">Vortex, Tanker</span><span class="tk-track"><span class="tk-bar hot" style="width:19.8%" title="187 MB, 20% of source"></span></span><span class="val">187 MB</span>
-          <span class="lab">Parquet, zstd</span><span class="tk-track"><span class="tk-bar" style="width:18.3%" title="173 MB, 18% of source"></span></span><span class="val">173 MB</span>
-          <span class="lab">Vortex, compact</span><span class="tk-track"><span class="tk-bar" style="width:4.2%" title="40 MB, 4% of source"></span></span><span class="val">40 MB</span>
-          <span class="tk-axis"><span style="left:0%">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100%</span></span><span class="tk-at">Stored size as a share of the source files, %</span>
+        <div class="tk-rows" role="img" aria-label="Stored size by compression profile. Solar month, 3,098 MB of historian CSV: Fast 2,193, Balanced 1,140, Compact 469, Parquet, zstd 587 megabytes. Real battery tests, 99 MB of Arbin logs: Fast 27.2, Balanced 14.3, Compact 5.2, Parquet, zstd 12 megabytes. Synthetic cells, 946 MB at 10 Hz: Fast 215, Balanced 187, Compact 40.3, Parquet, zstd 173 megabytes.">
+          <span class="grp">Solar month, 3,098 MB of historian CSV</span>
+          <span class="lab">Fast</span><span class="tk-track"><span class="tk-bar" style="width:88.5%" title="2,193 MB, 71% of source, 3.74x Parquet"></span></span><span class="val">2,193 MB <em>3.74x</em></span>
+          <span class="lab">Balanced</span><span class="tk-track"><span class="tk-bar" style="width:46.0%" title="1,140 MB, 37% of source, 1.94x Parquet"></span></span><span class="val">1,140 MB <em>1.94x</em></span>
+          <span class="lab">Compact (default)</span><span class="tk-track"><span class="tk-bar hot" style="width:18.9%" title="469 MB, 15% of source, 0.80x Parquet"></span></span><span class="val">469 MB <em>0.80x</em></span>
+          <span class="lab">Parquet, zstd</span><span class="tk-track"><span class="tk-bar" style="width:23.7%" title="587 MB, 19% of source"></span></span><span class="val">587 MB</span>
+          <span class="grp">Real battery tests, 99 MB of Arbin logs</span>
+          <span class="lab">Fast (default)</span><span class="tk-track"><span class="tk-bar hot" style="width:34.3%" title="27.2 MB, 27% of source, 2.27x Parquet"></span></span><span class="val">27.2 MB <em>2.27x</em></span>
+          <span class="lab">Balanced</span><span class="tk-track"><span class="tk-bar" style="width:18.1%" title="14.3 MB, 14% of source, 1.19x Parquet"></span></span><span class="val">14.3 MB <em>1.19x</em></span>
+          <span class="lab">Compact</span><span class="tk-track"><span class="tk-bar" style="width:6.6%" title="5.2 MB, 5% of source, 0.43x Parquet"></span></span><span class="val">5.2 MB <em>0.43x</em></span>
+          <span class="lab">Parquet, zstd</span><span class="tk-track"><span class="tk-bar" style="width:15.2%" title="12 MB, 12% of source"></span></span><span class="val">12 MB</span>
+          <span class="grp">Synthetic cells, 946 MB at 10 Hz</span>
+          <span class="lab">Fast (default)</span><span class="tk-track"><span class="tk-bar hot" style="width:28.4%" title="215 MB, 23% of source, 1.25x Parquet"></span></span><span class="val">215 MB <em>1.25x</em></span>
+          <span class="lab">Balanced</span><span class="tk-track"><span class="tk-bar" style="width:24.7%" title="187 MB, 20% of source, 1.08x Parquet"></span></span><span class="val">187 MB <em>1.08x</em></span>
+          <span class="lab">Compact</span><span class="tk-track"><span class="tk-bar" style="width:5.3%" title="40.3 MB, 4% of source, 0.23x Parquet"></span></span><span class="val">40.3 MB <em>0.23x</em></span>
+          <span class="lab">Parquet, zstd</span><span class="tk-track"><span class="tk-bar" style="width:22.8%" title="173 MB, 18% of source"></span></span><span class="val">173 MB</span>
+          <span class="tk-axis"><span style="left:0%">0</span><span style="left:25%">20</span><span style="left:50%">40</span><span style="left:75%">60</span><span style="left:100%">80%</span></span><span class="tk-at">Stored size as a share of the source files, %</span>
         </div>
-        <p class="tk-cap">Data files only, without Tanker's plotting pyramids (72 MB and 18 MB). Parquet uses zstd, dictionaries and 1M-row groups on the same tables. The compact preset ran in an earlier build.</p>
+        <p class="tk-cap">Data files only, without plotting pyramids. The figure after each Vortex size is its ratio to Parquet on the same tables (zstd, dictionaries, 1M-row groups).</p>
       </div>
-      <p>Tanker's settings favor write speed, which leaves solar telemetry at about twice Parquet's size and cell data close to it. Vortex's compact preset beats Parquet on both, at about 40% more write CPU. Site telemetry is kept for years, so for that data the compact trade looks worth making.</p>
+      <p>Compact takes the solar month from 1.94x Parquet's size to 0.8x, for 1.2 to 1.5x the write CPU. A year of the measured solar tags goes from 37.7 GB of CSV to 7.0 GB stored. Compact site days still ingest at 17 MB/s per core, so a 4-core node takes about 70 MB/s of historian CSV, a few hundred times what one plant sends.</p>
+      <p>Fast trades size for speed where values repeat. The real Arbin logs store at 2.27x Parquet under fast and 0.43x under compact, so a lab with low-rate cycler data can switch its test runs to compact with one flag and still ingest 100 MB/s per core.</p>
 
       <h3 id="tk-build">How I built it</h3>
-      <p>I wrote the PRD first, then skipped the usual milestone-by-milestone plan and pointed as many coding agents as I could at the whole thing at once. Seven builders worked in parallel, each on its own branch and its own part of the spec, and their work merged into one pull request about 90 minutes later. A second swarm added Iceberg tables, accounts and the faster write path the same day. The PRD did the coordinating: every agent worked from the same spec and the same success metrics.</p>
+      <p>I wrote the PRD first, then skipped the usual milestone-by-milestone plan and pointed as many coding agents as I could at the whole thing at once. Seven builders worked in parallel, each on its own branch and its own part of the spec, and their work merged into one pull request about 90 minutes later. A second swarm added Iceberg tables, accounts and the faster write path the same day, and a third hardened the product, added the demo data and tuned compression. The PRD did the coordinating: every agent worked from the same spec and the same success metrics.</p>
 
       <h3 id="tk-next">What's next</h3>
       <ul class="rules">
         <li><b>Vortex in Iceberg.</b> Iceberg tables work today with a Parquet copy of each run. Pointing them at the Vortex files directly waits on Iceberg accepting Vortex as a file format (apache/iceberg#15915).</li>
         <li><b>1 GB/s per node.</b> The Vortex writer's per-value work is the limit now, so the next gains come from encoding and from more cores.</li>
-        <li><b>Compact storage for telemetry.</b> Pick the compression per kind of data, fast for test runs and compact for years of site telemetry.</li>
-        <li><b>Real data.</b> Runs from a battery storage team instead of a public dataset.</li>
+        <li><b>Battery storage site data.</b> Runs from a battery storage team, the one kind of data the public demo can't supply.</li>
       </ul>
     </article>
 
